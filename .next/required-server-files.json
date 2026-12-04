@@ -100,7 +100,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/runner/work/prachyabiswas.io/prachyabiswas.io",
+    "outputFileTracingRoot": "/home/runner/work/prachyabiswas.github.io/prachyabiswas.github.io",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -289,10 +289,10 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
     "turbopack": {
-      "root": "/home/runner/work/prachyabiswas.io/prachyabiswas.io"
+      "root": "/home/runner/work/prachyabiswas.github.io/prachyabiswas.github.io"
     }
   },
-  "appDir": "/home/runner/work/prachyabiswas.io/prachyabiswas.io",
+  "appDir": "/home/runner/work/prachyabiswas.github.io/prachyabiswas.github.io",
   "relativeAppDir": "",
   "files": [
     ".next/routes-manifest.json",
