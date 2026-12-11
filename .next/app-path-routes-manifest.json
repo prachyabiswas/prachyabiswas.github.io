@@ -6,15 +6,15 @@
   "/robots.txt/route": "/robots.txt",
   "/sitemap.xml/route": "/sitemap.xml",
   "/opengraph-image/route": "/opengraph-image",
-  "/writing/[slug]/opengraph-image/route": "/writing/[slug]/opengraph-image",
   "/twitter-image/route": "/twitter-image",
+  "/writing/[slug]/opengraph-image/route": "/writing/[slug]/opengraph-image",
   "/blog/page": "/blog",
-  "/page": "/",
+  "/blog/[slug]/page": "/blog/[slug]",
   "/notes/[slug]/page": "/notes/[slug]",
   "/notes/page": "/notes",
+  "/page": "/",
   "/talks/[slug]/page": "/talks/[slug]",
   "/talks/page": "/talks",
-  "/writing/page": "/writing",
-  "/blog/[slug]/page": "/blog/[slug]",
-  "/writing/[slug]/page": "/writing/[slug]"
+  "/writing/[slug]/page": "/writing/[slug]",
+  "/writing/page": "/writing"
 }
