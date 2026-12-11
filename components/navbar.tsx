@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X } from 'lucide-react';
@@ -151,9 +152,22 @@ export function Navbar({ showWriting = true }: { showWriting?: boolean }) {
           className="flex shrink-0 items-center gap-2 rounded-pill py-1 pl-1 pr-2"
           aria-label={`${profile.name} — home`}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-accent-gradient text-xs font-bold text-on-accent shadow-glow">
-            {profile.shortName}
-          </span>
+          {profile.avatar ? (
+            <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-line shadow-glow">
+              <Image
+                src={profile.avatar}
+                alt=""
+                fill
+                sizes="32px"
+                priority
+                className="object-cover"
+              />
+            </span>
+          ) : (
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent-gradient text-xs font-bold text-on-accent shadow-glow">
+              {profile.shortName}
+            </span>
+          )}
           <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:block">
             {profile.name}
           </span>

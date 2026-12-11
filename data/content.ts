@@ -72,6 +72,8 @@ export interface Profile {
   location: string;
   email: string;
   emailHref: string;
+  /** Small round photo in the navbar. Leave empty to show the initials instead. */
+  avatar?: string;
   photoLight: string;
   photoDark: string;
   photoAlt: string;
@@ -381,6 +383,7 @@ export const profile: Profile = {
   location: 'Dhaka, Bangladesh',
   email: 'prachya.biswas@g.bracu.ac.bd',
   emailHref: 'mailto:prachya.biswas@g.bracu.ac.bd',
+  avatar: '/images/prachya_avatar.jpg',
   photoLight: '/images/prachya_light.jpg',
   photoDark: '/images/prachya_dark.jpg',
   photoAlt: 'Portrait of Prachya Biswas',
