@@ -31,6 +31,26 @@ function AchievementCard({ row, index }: { row: AchievementRow; index: number })
           <p className="mt-1 text-sm font-medium text-accent">{row.year}</p>
         ) : null}
         <p className="mt-3 flex-1 text-sm leading-6 text-muted">{row.detail}</p>
+        {row.links && row.links.length > 0 ? (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {row.links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-2 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent"
+                >
+                  <Icon
+                    name={link.icon ?? 'externalLink'}
+                    className="h-3.5 w-3.5"
+                  />
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {hasCertificate && row.certificatePath ? (
           <CertificateLightbox
             src={row.certificatePath}
