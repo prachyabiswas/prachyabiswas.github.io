@@ -8,13 +8,13 @@
   "/opengraph-image/route": "/opengraph-image",
   "/twitter-image/route": "/twitter-image",
   "/writing/[slug]/opengraph-image/route": "/writing/[slug]/opengraph-image",
-  "/blog/[slug]/page": "/blog/[slug]",
   "/blog/page": "/blog",
-  "/notes/page": "/notes",
+  "/blog/[slug]/page": "/blog/[slug]",
   "/page": "/",
-  "/talks/page": "/talks",
-  "/writing/page": "/writing",
-  "/talks/[slug]/page": "/talks/[slug]",
+  "/notes/page": "/notes",
   "/notes/[slug]/page": "/notes/[slug]",
-  "/writing/[slug]/page": "/writing/[slug]"
+  "/talks/page": "/talks",
+  "/talks/[slug]/page": "/talks/[slug]",
+  "/writing/[slug]/page": "/writing/[slug]",
+  "/writing/page": "/writing"
 }
