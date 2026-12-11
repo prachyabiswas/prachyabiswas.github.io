@@ -26,7 +26,9 @@ export default function TalksPage() {
         subtitle={copy.talks.intro}
       />
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`mt-12 grid gap-6 sm:grid-cols-2 ${seminars.length > 2 ? 'lg:grid-cols-3' : ''}`}
+      >
         {seminars.map((seminar, index) => (
           <Reveal key={seminar.slug} delay={index * 50}>
             <TalkCard seminar={seminar} />
