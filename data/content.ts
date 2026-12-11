@@ -822,77 +822,68 @@ export const leadership: LeadershipItem[] = [
   },
 ];
 
-/** Five seminars are listed in the doc; the main page shows the latest three. */
+/**
+ * One entry per event: CUET and CU only (IIUC is intentionally not listed).
+ * Both were conducted on behalf of ML & AI Research Lab, Bangladesh.
+ * A date in [brackets] stays hidden until Prachya sends it.
+ */
 export const seminars: Seminar[] = [
+  {
+    slug: 'cu-machine-learning-workshop',
+    title: 'Machine Learning workshop at the University of Chittagong',
+    host: 'IEEE CU Student Branch · ML & AI Research Lab, Bangladesh',
+    date: '[date]',
+    topic: 'Machine learning',
+    summary:
+      'A machine learning workshop for University of Chittagong students, covered by Jamuna TV.',
+    details:
+      'Prachya conducted this machine learning workshop at the University of Chittagong (CU) on behalf of ML & AI Research Lab, Bangladesh, in collaboration with the IEEE CU Student Branch. Jamuna TV covered the workshop in a news feature.',
+    topics: [],
+    photos: [
+      '/images/cu_workshop_pic4.jpg',
+      '/images/cu_workshop_pic3.jpg',
+      '/images/cu_workshop_pic2.jpg',
+      '/images/cu_workshop_pic1.jpg',
+    ],
+    links: [
+      { label: 'Jamuna TV feature', href: 'https://youtu.be/_BdjERj1_ew' },
+    ],
+  },
   {
     slug: 'machine-learning-2026-ai-seminar',
     title: 'Machine Learning 2026: Artificial Intelligence seminar',
-    host: 'IEEE CUET Student Branch',
+    host: 'IEEE CUET Student Branch · ML & AI Research Lab, Bangladesh',
     date: '[date]',
-    topic: '[topic]',
-    summary: '[summary from Prachya]',
+    topic: 'Machine learning and AI',
+    summary:
+      'A seminar on machine learning and artificial intelligence for CUET students.',
     details:
-      "Machine Learning 2026: Artificial Intelligence seminar, organised by the IEEE CUET Student Branch. Prachya conducted the session as a speaker. Photos from the session are below; date and the full topic list will be added here.",
+      'Prachya conducted the Machine Learning 2026: Artificial Intelligence seminar at Chittagong University of Engineering and Technology (CUET) on behalf of ML & AI Research Lab, Bangladesh, in collaboration with the IEEE CUET Student Branch.',
     topics: [],
     photos: [
       '/images/cuet_workshop_pic_1.jpg',
       '/images/cuet_workshop_pic_2.jpg',
     ],
-    links: [{ label: 'Event post' }],
-  },
-  {
-    slug: 'seminar-placeholder-2',
-    title: '[event name]',
-    host: '[host: CUET or CU]',
-    date: '[date]',
-    topic: '[topic]',
-    summary: '[summary from Prachya]',
-    details: '',
-    topics: [],
-    photos: ['/images/cu_workshop_pic1.jpg'],
-    links: [{ label: 'Video' }],
-  },
-  {
-    slug: 'seminar-placeholder-3',
-    title: '[event name]',
-    host: '[host]',
-    date: '[date]',
-    topic: '[topic]',
-    summary: '[summary from Prachya]',
-    details: '',
-    topics: [],
-    photos: ['/images/cu_workshop_pic2.jpg'],
-    links: [{ label: 'Facebook post' }],
-  },
-  {
-    slug: 'seminar-placeholder-4',
-    title: '[event name]',
-    host: '[host]',
-    date: '[date]',
-    topic: '[topic]',
-    summary: '[summary from Prachya]',
-    details: '',
-    topics: [],
-    photos: ['/images/cu_workshop_pic3.jpg'],
-    links: [{ label: 'Facebook post' }],
-  },
-  {
-    slug: 'seminar-placeholder-5',
-    title: '[event name]',
-    host: '[host]',
-    date: '[date]',
-    topic: '[topic]',
-    summary: '[summary from Prachya]',
-    details: '',
-    topics: [],
-    photos: ['/images/cu_workshop_pic4.jpg'],
-    links: [{ label: 'Facebook post' }],
+    links: [
+      {
+        label: 'Facebook post 1',
+        href: 'https://www.facebook.com/share/p/1MBWaGytwP/',
+      },
+      {
+        label: 'Facebook post 2',
+        href: 'https://www.facebook.com/share/p/1EGGaBvmCp/',
+      },
+    ],
   },
 ];
 
-/** Media features are hidden until Prachya sends at least one real link. */
+/** Media features. An entry with an empty href is hidden. */
 export const features: FeatureItem[] = [
-  { source: 'Jamuna TV', href: '', line: '[one line from Prachya]' },
+  {
+    source: 'Jamuna TV',
+    href: 'https://youtu.be/_BdjERj1_ew',
+    line: 'News feature on the machine learning workshop at the University of Chittagong.',
+  },
 ];
 
 export const books: Book[] = [
@@ -1070,7 +1061,8 @@ export const copy: SiteCopy = {
     booksEmpty: 'The reading list is coming soon.',
   },
   talks: {
-    intro: 'I have also conducted seminars and workshops at CUET and CU.',
+    intro:
+      'Seminars and workshops I have conducted at CUET and the University of Chittagong (CU) on behalf of ML & AI Research Lab, Bangladesh, with the IEEE student branches there.',
     viewAll: 'View all seminars',
     eventPost: 'Event post',
     video: 'Video',
