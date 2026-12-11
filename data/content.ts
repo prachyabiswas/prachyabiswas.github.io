@@ -102,6 +102,8 @@ export interface AchievementRow {
   detail: string;
   certificatePath?: string;
   certificateAlt?: string;
+  /** Optional links shown at the bottom of the card, e.g. an official result page. */
+  links?: LinkItem[];
 }
 
 export interface Achievements {
@@ -441,6 +443,26 @@ export const experience: ExperienceItem[] = [
 export const achievements: Achievements = {
   honors: [
     {
+      id: 'nasa-space-apps-global-nominee',
+      icon: 'globe',
+      title: 'Global Nominee, NASA Space Apps Challenge',
+      year: '2026',
+      detail:
+        'Team Agnishikha\'s project AstraFlame ("Flame in Freefall" challenge) was named a Global Nominee. Data Science Lead of the team.',
+      links: [
+        {
+          label: 'Official page',
+          href: 'https://www.spaceappschallenge.org/2026/find-a-team/agnishikha/',
+          icon: 'externalLink',
+        },
+        {
+          label: 'GitHub',
+          href: 'https://github.com/prachyabiswas/NASA-Space-Apps-2026',
+          icon: 'github',
+        },
+      ],
+    },
+    {
       id: 'certificate-of-excellence',
       icon: 'award',
       title: 'Certificate of Excellence',
@@ -510,14 +532,15 @@ export const achievements: Achievements = {
       icon: 'brain',
       title: 'International Machine Learning Olympiad (IMLO)',
       year: '2026',
-      detail: 'Team of 3.',
-    },
-    {
-      id: 'nasa-space-apps-2026',
-      icon: 'globe',
-      title: 'NASA Space Apps Challenge, Dhaka',
-      year: '2026',
-      detail: 'Data Science Lead, team Agnishikha, project AstraFlame.',
+      detail:
+        'Submitted the research paper NullCal-gLM (IMLO Fall 2026) with a three-member BRAC University and BUET team.',
+      links: [
+        {
+          label: 'GitHub',
+          href: 'https://github.com/prachyabiswas/IMLO-2026',
+          icon: 'github',
+        },
+      ],
     },
   ],
 };
@@ -647,6 +670,49 @@ export const skills: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    id: 'astraflame',
+    title: 'AstraFlame',
+    description:
+      'Team Agnishikha\'s entry for NASA Space Apps Challenge 2026, "Flame in Freefall", named a Global Nominee. From oxygen level, pressure, airflow and material it estimates flame spread, extinction and smoke, trained on 850 NASA microgravity combustion runs, with error bands and a warning when a condition was never tested. Prachya was Data Science Lead.',
+    tech: ['Python', 'scikit-learn', 'Gaussian process', 'Next.js', 'NASA data'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/NASA-Space-Apps-2026',
+        icon: 'github',
+      },
+      {
+        label: 'Video (30 s)',
+        href: 'https://www.youtube.com/watch?v=a_tghmMB_GI',
+        icon: 'externalLink',
+      },
+      {
+        label: 'Video (3 min 45 s)',
+        href: 'https://www.youtube.com/watch?v=nKVQOEZR5go',
+        icon: 'externalLink',
+      },
+      {
+        label: 'Official page',
+        href: 'https://www.spaceappschallenge.org/2026/find-a-team/agnishikha/',
+        icon: 'externalLink',
+      },
+    ],
+  },
+  {
+    id: 'nullcal-glm',
+    title: 'NullCal-gLM',
+    description:
+      'IMLO Fall 2026 research project with Apurbo Kumar and Siddhartha Hrishit Chakraborty (BUET). It splits a genomic language model\'s variant score exactly into composition and order parts using count-preserving shuffles. On 29,404 human regulatory variants, about three-quarters of the score of both HyenaDNA and Caduceus-PS is nucleotide composition; a training-free null calibration removes it.',
+    tech: ['Python', 'PyTorch', 'Genomic language models', 'HyenaDNA', 'Caduceus'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/IMLO-2026',
+        icon: 'github',
+      },
+    ],
+  },
+  {
     id: 'medisense-bd',
     title: 'MediSense BD',
     description:
@@ -666,20 +732,6 @@ export const projects: Project[] = [
     description:
       'A waste marketplace that connects waste owners with certified collectors. A photo of scrap goes in, and the AI estimates the material mix, weight and payout, then the nearest collector is dispatched. Built for IDSOL 2026, with Prachya leading the data science side.',
     tech: ['Gemma 4', 'PyTorch', 'ViT-Small', 'EfficientNet-B0', 'Next.js'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
-        icon: 'github',
-      },
-    ],
-  },
-  {
-    id: 'astraflame',
-    title: 'AstraFlame',
-    description:
-      'Team AgniShikha\'s entry for NASA Space Apps Challenge 2026 (Dhaka), "Flame in Freefall". From oxygen level, pressure, airflow and material it estimates flame spread, extinction and smoke, trained on 850 NASA microgravity combustion runs, with error bands and a warning when a condition was never tested. Prachya was Data Science Lead.',
-    tech: ['Python', 'scikit-learn', 'Gaussian process', 'Next.js', 'NASA data'],
     links: [
       {
         label: 'GitHub',
