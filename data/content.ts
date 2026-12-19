@@ -701,6 +701,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'taranet',
+    title: 'TaraNet',
+    description:
+      'A waste classifier that knows when to say "not sure". It sorts a photo into plastic, paper, glass, metal, organic or other, then accepts, sends to review or rejects the item, so a battery or a shoe is not forced into a known class. Trained on three public datasets (37,595 images) and tested on two it never saw. On families it never trained on it rejects 65.6% of items and wrongly accepts 30.8%; textile is the weak spot, and the limits are written up in the repo. The model runs inside the browser with ONNX, so photos are never uploaded.',
+    tech: ['Python', 'PyTorch', 'ConvNeXt', 'Open-set recognition', 'ONNX Runtime Web'],
+    links: [
+      {
+        label: 'Live demo',
+        href: 'https://huggingface.co/spaces/prachya1/TaraNet',
+        icon: 'externalLink',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/taranet-waste-recognition',
+        icon: 'github',
+      },
+    ],
+  },
+  {
     id: 'nullcal-glm',
     title: 'NullCal-gLM',
     description:
