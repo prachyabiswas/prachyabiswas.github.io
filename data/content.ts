@@ -211,6 +211,28 @@ export interface DecorativeContent {
   particles: DecorativeParticle[];
 }
 
+export type PipelineStageId =
+  | 'ingest'
+  | 'preprocess'
+  | 'train'
+  | 'test'
+  | 'deploy';
+
+export interface PipelineStep {
+  /** Also picks the small animation, see components/ml-graph/visuals.ts. */
+  id: string;
+  label: string;
+  /** One sentence. Keep it under about 125 characters so it fits two lines. */
+  detail: string;
+}
+
+export interface PipelineStage {
+  id: PipelineStageId;
+  label: string;
+  /** Four per stage: the graph has four label positions around each node. */
+  steps: PipelineStep[];
+}
+
 export interface NavItem {
   label: string;
   href: string;
@@ -246,6 +268,11 @@ export interface SiteCopy {
     more: string;
     readMore: string;
     moreProjects: string;
+  };
+  pipeline: {
+    title: string;
+    hint: string;
+    close: string;
   };
   achievements: {
     honorsTitle: string;
@@ -1005,6 +1032,11 @@ export const copy: SiteCopy = {
     readMore: 'Read more',
     moreProjects: 'More Projects on GitHub',
   },
+  pipeline: {
+    title: 'Machine learning pipeline',
+    hint: 'Click a glowing node to explore the ML pipeline',
+    close: 'Close',
+  },
   achievements: {
     honorsTitle: 'Honors and achievements',
     competitionsTitle: 'Competitions entered',
@@ -1121,6 +1153,161 @@ export const copy: SiteCopy = {
     talkNavigation: 'Seminar navigation',
   },
 };
+
+/**
+ * The interactive ML pipeline drawn around the Home hero. Numbers come from
+ * the README and results files of the project named in each line.
+ */
+export const pipeline: PipelineStage[] = [
+  {
+    id: 'ingest',
+    label: 'Data Ingest',
+    steps: [
+      {
+        id: 'vision',
+        label: 'Vision (37.6k)',
+        detail:
+          'TaraNet: 37,595 waste photos kept from five public datasets, TrashNet and TACO among them.',
+      },
+      {
+        id: 'genomic',
+        label: 'Genomic MPRA',
+        detail:
+          'NullCal-gLM: 29,404 human regulatory DNA variants with measured effects.',
+      },
+      {
+        id: 'timeseries',
+        label: 'Time-Series',
+        detail:
+          'MediSense BD: disease cases, temperature, humidity and rainfall, district by district.',
+      },
+      {
+        id: 'nasa',
+        label: 'NASA Data',
+        detail:
+          'AstraFlame: 850 verified NASA flame records with oxygen, pressure, airflow and material.',
+      },
+    ],
+  },
+  {
+    id: 'preprocess',
+    label: 'Data Preprocess',
+    steps: [
+      {
+        id: 'augment',
+        label: 'Augmentation',
+        detail:
+          'TaraNet: random crops, flips and rotation, then blur, noise, low light and dirt, so bad photos still work.',
+      },
+      {
+        id: 'tokenize',
+        label: 'Tokenization',
+        detail:
+          'NullCal-gLM: a long DNA string is cut into tokens before a genomic language model reads it.',
+      },
+      {
+        id: 'dedup',
+        label: 'Clean & Dedup',
+        detail:
+          'TaraNet: cleaning and near-duplicate checks took 41,658 collected images down to 37,595.',
+      },
+      {
+        id: 'scaling',
+        label: 'Feature Scaling',
+        detail:
+          'AstraFlame: log transforms and oxygen partial pressure put flame measurements on a physics scale.',
+      },
+    ],
+  },
+  {
+    id: 'train',
+    label: 'Model Training',
+    steps: [
+      {
+        id: 'cnn_vit',
+        label: 'CNN / ViT',
+        detail:
+          'ConvNeXt-Tiny with cross-attention in TaraNet; ViT-Small and EfficientNet-B0 in Vangari AI.',
+      },
+      {
+        id: 'glm',
+        label: 'HyenaDNA / gLM',
+        detail:
+          'NullCal-gLM: HyenaDNA and Caduceus-PS, two genomic language models, scored without fine-tuning.',
+      },
+      {
+        id: 'gp_lstm',
+        label: 'LSTM / Gaussian Proc',
+        detail:
+          'A Gaussian process with error bands in AstraFlame, and the TRACE forecaster in MediSense BD.',
+      },
+      {
+        id: 'loss',
+        label: 'Loss Convergence',
+        detail:
+          'Training and validation loss side by side, with early stopping once validation stops improving.',
+      },
+    ],
+  },
+  {
+    id: 'test',
+    label: 'Testing & Calibration',
+    steps: [
+      {
+        id: 'ece',
+        label: 'ECE Calibration',
+        detail:
+          'TaraNet: temperature scaling (T = 1.558) cut calibration error from 2.65% to 0.55% on the internal test set.',
+      },
+      {
+        id: 'selective',
+        label: 'ACCEPT / REVIEW / REJECT',
+        detail:
+          'TaraNet: confident items pass, doubtful ones go to a person, unknown ones are rejected.',
+      },
+      {
+        id: 'ablation',
+        label: 'OOD & Ablation',
+        detail:
+          'TaraNet: textile was never shown in training, to test unknown items; one ablation drops outlier exposure.',
+      },
+      {
+        id: 'robust',
+        label: 'Robustness & CV',
+        detail:
+          'TaraNet: 95.50% mean accuracy under nine kinds of image damage, 1.08 points below clean photos.',
+      },
+    ],
+  },
+  {
+    id: 'deploy',
+    label: 'Deploy',
+    steps: [
+      {
+        id: 'hf',
+        label: 'Hugging Face',
+        detail:
+          "TaraNet's live demo is a Hugging Face Space. The model runs in the browser, so photos stay on the device.",
+      },
+      {
+        id: 'onnx',
+        label: 'INT8 ONNX / Docker',
+        detail:
+          'TaraNet: 132.6 MB of weights became a 49.4 MB INT8 ONNX file, with a Dockerfile and GitHub Actions.',
+      },
+      {
+        id: 'aws',
+        label: 'AWS',
+        detail: 'Cloud hosting for models that need a server behind an API.',
+      },
+      {
+        id: 'cloudflare',
+        label: 'Cloudflare',
+        detail: 'Edge delivery, so files load from a location near the visitor.',
+      },
+    ],
+  },
+];
 
 /** Decorative-only strings. Rendered with aria-hidden and data-nosnippet. */
 export const decorative: DecorativeContent = {
