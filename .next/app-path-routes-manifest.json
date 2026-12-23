@@ -5,16 +5,16 @@
   "/icon.svg/route": "/icon.svg",
   "/robots.txt/route": "/robots.txt",
   "/sitemap.xml/route": "/sitemap.xml",
-  "/opengraph-image/route": "/opengraph-image",
   "/twitter-image/route": "/twitter-image",
+  "/opengraph-image/route": "/opengraph-image",
   "/writing/[slug]/opengraph-image/route": "/writing/[slug]/opengraph-image",
   "/blog/page": "/blog",
-  "/notes/page": "/notes",
-  "/blog/[slug]/page": "/blog/[slug]",
-  "/page": "/",
   "/notes/[slug]/page": "/notes/[slug]",
+  "/notes/page": "/notes",
+  "/page": "/",
   "/talks/page": "/talks",
   "/talks/[slug]/page": "/talks/[slug]",
+  "/writing/[slug]/page": "/writing/[slug]",
   "/writing/page": "/writing",
-  "/writing/[slug]/page": "/writing/[slug]"
+  "/blog/[slug]/page": "/blog/[slug]"
 }
