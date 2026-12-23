@@ -4,6 +4,8 @@ import { Contact } from '@/components/contact';
 import { ExperienceSection } from '@/components/experience';
 import { Hero } from '@/components/hero';
 import { LeadershipSection } from '@/components/leadership';
+import { NetworkBackdrop } from '@/components/ml-graph/network-backdrop';
+import { PipelineGraph } from '@/components/ml-graph/pipeline-graph';
 import { ProjectsSection } from '@/components/projects';
 import { SkillsSection } from '@/components/skills';
 import { TalksSection } from '@/components/talks';
@@ -40,7 +42,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <NetworkBackdrop />
+      <PipelineGraph>
+        <Hero />
+      </PipelineGraph>
       <ExperienceSection />
       <AchievementsSection />
       <SkillsSection />

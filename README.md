@@ -46,6 +46,7 @@ components/
   writing/                  home writing section, archive filters, share buttons
   notes/                    notes archive filters
   blog/                     home blog section and archive filters
+  ml-graph/                 interactive ML pipeline in the hero and the faint network behind the home page
   ...                       navbar, hero, sections, contact, theme, background
 content/writing/            MDX articles (new files publish automatically)
 content/notes/              MDX study notes
@@ -104,6 +105,18 @@ Notes live in `content/notes/` (`group` is `Machine Learning`, `AI` or `Mathemat
 Colors, fonts, radius, spacing and shadows are defined once in `app/globals.css` and exposed through `tailwind.config.ts`. Dark is the default; `html.light` switches tokens. The choice is stored in `localStorage` as `portfolio-theme`, and an inline script in `app/layout.tsx` applies it before paint to avoid a flash. Floating controls at the bottom right toggle the theme and scroll to top.
 
 `components/atmospheric-background.tsx` renders the drifting code layer, floating symbols and moving glowing star particles in both themes (code appears on the left side only; particles are stronger in dark mode and subtler in light mode). It is `fixed`, `pointer-events-none`, `aria-hidden="true"`, `data-nosnippet`, respects `prefers-reduced-motion` and reduces elements on mobile.
+
+## Interactive ML pipeline (home hero)
+
+`components/ml-graph/` draws the five-stage pipeline (Data Ingest, Data Preprocess, Model Training, Testing & Calibration, Deploy) around the hero portrait. Clicking a node opens its four steps, and each step has a line of text and a small animation. The drifting code column on the left is not part of it and stays in `atmospheric-background.tsx`.
+
+- **Text:** edit `pipeline` in `data/content.ts`. Keep four steps per stage and one sentence per step.
+- **Animations:** `visuals.ts` has one small drawing per step `id`. A new id without a drawing uses the default of its stage.
+- **Positions and colours:** `layout.ts` measures the hero and places the nodes in free space; `palettes` in `engine.ts` has the stage colours for both themes.
+- **Small screens (below 1024px):** the pipeline becomes a strip under the hero buttons.
+- **Behind the other sections:** `network-backdrop.tsx` draws a faint network to the right of the code column. Remove `<NetworkBackdrop />` from `app/page.tsx` to turn it off.
+
+The drawing pauses when the hero is off screen, and visitors who prefer reduced motion get a still picture that can still be clicked.
 
 ## Environment variables
 

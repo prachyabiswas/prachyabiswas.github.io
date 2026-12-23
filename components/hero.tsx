@@ -27,7 +27,8 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="home-heading"
-      className="relative isolate overflow-hidden pb-0 pt-32 md:pt-40"
+      // Clipping only sideways lets the glows fade out below the section.
+      className="relative isolate overflow-hidden pb-0 pt-32 supports-[overflow:clip]:overflow-x-clip supports-[overflow:clip]:overflow-y-visible md:pt-40"
     >
       <div
         aria-hidden="true"
@@ -62,6 +63,7 @@ export function Hero() {
 
           <h1
             id="home-heading"
+            data-graph-anchor="text"
             className="mt-7 whitespace-nowrap text-[28px] font-medium leading-[1.05] tracking-tighter sm:text-[40px] lg:text-[48px]"
             // Scales with the column width so the name always stays on one line.
             style={{ fontSize: 'min(72px, 9cqw)' }}
@@ -103,11 +105,15 @@ export function Hero() {
           </ul>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#projects" className="btn-violet">
+            <a href="#projects" data-graph-trace className="btn-violet">
               {copy.labels.viewProjects}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href="#contact" className="btn-dark">
+            <a
+              href="#contact"
+              data-graph-anchor="last-button"
+              className="btn-dark"
+            >
               {copy.labels.contactMe}
             </a>
           </div>
@@ -116,7 +122,10 @@ export function Hero() {
         <Reveal delay={120} className="order-1 md:order-2">
           <div className="relative mx-auto w-full max-w-sm md:ml-auto md:mr-0 md:translate-x-6">
             <div className="absolute -inset-5 rounded-[2.5rem] bg-violet-500/20 opacity-40 blur-3xl" />
-            <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-line bg-surface shadow-glow">
+            <div
+              data-graph-anchor="photo"
+              className="relative aspect-square overflow-hidden rounded-[2rem] border border-line bg-surface shadow-glow"
+            >
               <Image
                 src={profile.photoLight}
                 alt={profile.photoAlt}
