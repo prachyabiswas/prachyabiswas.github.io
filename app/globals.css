@@ -35,6 +35,8 @@ html.dark {
   --shadow-card: 0 18px 45px -28px rgba(0, 0, 0, 0.9);
   --shadow-glow: 0 0 60px -18px rgba(96, 165, 250, 0.5);
   --shadow-pill: 0 12px 35px -14px rgba(0, 0, 0, 0.7);
+  --shine-card: 255 255 255;
+  --shine-card-strength: 0.15;
 
   --code-drift-duration: 55s;
   --symbol-float-duration: 16s;
@@ -67,6 +69,8 @@ html.light {
   --shadow-card: 0 16px 40px -26px rgba(20, 30, 60, 0.3);
   --shadow-glow: 0 0 50px -24px rgba(37, 99, 235, 0.3);
   --shadow-pill: 0 12px 30px -18px rgba(20, 30, 60, 0.35);
+  --shine-card: 99 102 241;
+  --shine-card-strength: 0.19;
 }
 
 :root {
@@ -129,6 +133,89 @@ html.light {
 
   .card {
     @apply rounded-card border border-line bg-surface shadow-card;
+  }
+
+  /* Hover and touch effect for cards and photos. `--lit` is 1 on the one under
+     the pointer or finger, and everything inside it inherits the value.
+     - lift: the card rises a little and gets an accent edge.
+     - shine: a soft band of light crosses the photo, left to right when the
+       pointer arrives and back when it leaves. Put it on the photo's frame.
+     - shine-soft: the same band, fainter, for a card made of text. */
+  .lift {
+    --resting-shadow: 0 0 transparent;
+    box-shadow:
+      0 0 0 1px rgb(var(--color-accent) / calc(var(--lit, 0) * 0.5)),
+      0 26px 50px -26px rgb(var(--color-accent) / calc(var(--lit, 0) * 0.65)),
+      var(--resting-shadow);
+    transform: translateY(calc(var(--lit, 0) * -4px));
+    transition:
+      box-shadow 0.4s ease,
+      color 0.2s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card.lift {
+    --resting-shadow: var(--shadow-card);
+  }
+
+  .shine,
+  .shine-soft {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .shine {
+    --light: 255 255 255;
+    --strength: 0.58;
+  }
+
+  .shine-soft {
+    --light: var(--shine-card);
+    --strength: var(--shine-card-strength);
+  }
+
+  /* The band. It is wider than the card, so its slant never shows a straight
+     edge, and `--half` keeps it from getting too broad on a wide card. */
+  .shine::after,
+  .shine-soft::after {
+    content: '';
+    position: absolute;
+    inset: 0 -60%;
+    z-index: 1;
+    pointer-events: none;
+    --half: min(11%, 170px);
+    background: linear-gradient(
+      115deg,
+      rgb(var(--light) / 0) calc(50% - var(--half)),
+      rgb(var(--light) / calc(var(--strength) * 0.25)) calc(50% - var(--half) * 0.66),
+      rgb(var(--light) / calc(var(--strength) * 0.8)) calc(50% - var(--half) * 0.3),
+      rgb(var(--light) / var(--strength)) 50%,
+      rgb(var(--light) / calc(var(--strength) * 0.8)) calc(50% + var(--half) * 0.3),
+      rgb(var(--light) / calc(var(--strength) * 0.25)) calc(50% + var(--half) * 0.66),
+      rgb(var(--light) / 0) calc(50% + var(--half))
+    );
+    transform: translateX(calc((var(--lit, 0) * 2 - 1) * 73%));
+    transition: transform 1s cubic-bezier(0.25, 0.4, 0.5, 0.95);
+  }
+
+  .shine > img {
+    transform: scale(calc(1 + var(--lit, 0) * 0.04));
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .lift:hover,
+    .shine:hover,
+    .shine-soft:hover {
+      --lit: 1;
+    }
+  }
+
+  .lift:focus-visible,
+  .shine:focus-visible,
+  .is-lit {
+    --lit: 1;
   }
 
   .section-block {
@@ -287,6 +374,7 @@ html.light {
 
   .article-body figure img {
     @apply w-full rounded-card border border-line;
+    transform: none;
   }
 
   .article-body figcaption {

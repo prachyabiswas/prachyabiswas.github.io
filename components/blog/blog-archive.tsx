@@ -91,10 +91,10 @@ export function BlogArchive({
               <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {group.posts.map((post) => (
                   <li key={post.slug}>
-                    <article className="card flex h-full flex-col overflow-hidden">
+                    <article className="card lift flex h-full flex-col overflow-hidden">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="relative aspect-[16/10] block border-b border-line bg-surface-raised"
+                        className="shine block aspect-[16/10] border-b border-line bg-surface-raised"
                       >
                         <Image
                           src={

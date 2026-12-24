@@ -47,8 +47,8 @@ export default function NotesPage() {
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {books.map((book) => (
               <li key={book.id}>
-                <article className="card flex h-full gap-4 p-5">
-                  <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-card border border-line bg-surface-raised">
+                <article className="card lift flex h-full gap-4 p-5">
+                  <div className="shine h-32 w-24 shrink-0 rounded-card border border-line bg-surface-raised">
                     <Image
                       src={book.cover}
                       alt={`${book.title} cover`}

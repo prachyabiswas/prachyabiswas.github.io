@@ -19,7 +19,7 @@ export function ProjectsSection() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 50}>
-              <article className="card flex h-full flex-col p-6">
+              <article className="card lift shine-soft flex h-full flex-col p-6">
                 <h3 className="text-lg font-semibold text-foreground">
                   {project.title}
                 </h3>

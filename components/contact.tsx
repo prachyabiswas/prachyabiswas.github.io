@@ -43,7 +43,7 @@ export function Contact() {
                           ? 'noopener noreferrer'
                           : undefined
                       }
-                      className="flex items-center gap-3 rounded-card border border-line bg-surface-raised px-4 py-3 text-sm font-medium text-foreground transition hover:border-accent hover:text-accent"
+                      className="lift shine-soft flex items-center gap-3 rounded-card border border-line bg-surface-raised px-4 py-3 text-sm font-medium text-foreground hover:text-accent"
                     >
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
                         <Icon name={link.icon} className="h-4 w-4" />

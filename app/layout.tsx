@@ -10,6 +10,7 @@ import {
   ThemeProvider,
   themeInitScript,
 } from '@/components/theme/theme-provider';
+import { TouchLight } from '@/components/touch-light';
 import { profile, socialLinks } from '@/data/content';
 import { siteDescription, siteName, siteUrl } from '@/lib/site';
 import { getArticleSummaries } from '@/lib/writing';
@@ -118,6 +119,7 @@ export default function RootLayout({
           <main className="relative z-10">{children}</main>
           <Footer />
           <FloatingControls />
+          <TouchLight />
         </ThemeProvider>
       </body>
     </html>

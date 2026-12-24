@@ -20,7 +20,7 @@ function AchievementCard({ row, index }: { row: AchievementRow; index: number })
 
   return (
     <Reveal delay={index * 50}>
-      <article className="card flex h-full flex-col p-6">
+      <article className="card lift shine-soft flex h-full flex-col p-6">
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-raised text-accent">
           <Icon name={row.icon} className="h-5 w-5" />
         </div>

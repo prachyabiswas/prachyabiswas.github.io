@@ -135,7 +135,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </header>
 
         {article.coverImage ? (
-          <div className="mt-8 max-w-3xl overflow-hidden rounded-card border border-line bg-surface shadow-card">
+          <div className="shine mt-8 max-w-3xl rounded-card border border-line bg-surface shadow-card">
             <Image
               src={article.coverImage}
               alt={article.title}
@@ -163,7 +163,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {previous ? (
             <Link
               href={`/writing/${previous.slug}`}
-              className="card group p-5 transition hover:border-accent"
+              className="card lift shine-soft group p-5"
             >
               <span className="flex items-center gap-1.5 text-xs font-medium text-muted">
                 <ArrowLeft size={13} aria-hidden="true" />
@@ -180,7 +180,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {next ? (
             <Link
               href={`/writing/${next.slug}`}
-              className="card group p-5 transition hover:border-accent sm:text-right"
+              className="card lift shine-soft group p-5 sm:text-right"
             >
               <span className="flex items-center justify-end gap-1.5 text-xs font-medium text-muted">
                 {copy.writing.next}

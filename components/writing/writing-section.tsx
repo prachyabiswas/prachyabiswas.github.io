@@ -47,7 +47,7 @@ export function WritingSection() {
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
             {featured ? (
-              <article className="card relative flex h-full flex-col overflow-hidden p-6 sm:p-8">
+              <article className="card lift shine-soft flex h-full flex-col p-6 sm:p-8">
                 <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-accent-gradient opacity-10 blur-3xl" />
                 <div className="relative flex flex-1 flex-col">
                   <div className="flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export function WritingSection() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="card h-full p-6 sm:p-8">
+            <div className="card lift shine-soft h-full p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-foreground">
                 {copy.writing.moreFromJournal}
               </h3>
