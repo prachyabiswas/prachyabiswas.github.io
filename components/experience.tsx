@@ -70,7 +70,7 @@ export function ExperienceSection() {
                 key={`${role.organization}-${role.role}`}
                 delay={index * 60}
               >
-                <article className="card grid overflow-hidden md:grid-cols-[230px_1fr]">
+                <article className="card lift shine-soft grid md:grid-cols-[230px_1fr]">
                   {/* Left: organisation, dates, location, links */}
                   <div className="flex flex-col p-6 md:border-r md:border-line">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white shadow-pill">

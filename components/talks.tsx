@@ -41,7 +41,7 @@ export function TalksSection() {
                     href={feature.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card flex items-start gap-3 p-4 transition hover:border-accent"
+                    className="card lift shine-soft flex items-start gap-3 p-4"
                   >
                     <Icon
                       name="externalLink"

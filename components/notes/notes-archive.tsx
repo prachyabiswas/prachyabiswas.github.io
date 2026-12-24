@@ -69,7 +69,7 @@ export function NotesArchive({
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((note) => (
             <li key={note.slug}>
-              <article className="card flex h-full flex-col p-6">
+              <article className="card lift shine-soft flex h-full flex-col p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="chip border-accent/30 bg-accent/10 text-accent">
                     {note.group}

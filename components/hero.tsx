@@ -124,7 +124,7 @@ export function Hero() {
             <div className="absolute -inset-5 rounded-[2.5rem] bg-violet-500/20 opacity-40 blur-3xl" />
             <div
               data-graph-anchor="photo"
-              className="relative aspect-square overflow-hidden rounded-[2rem] border border-line bg-surface shadow-glow"
+              className="shine aspect-square rounded-[2rem] border border-line bg-surface shadow-glow"
             >
               <Image
                 src={profile.photoLight}

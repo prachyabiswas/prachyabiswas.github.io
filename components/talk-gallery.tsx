@@ -32,14 +32,14 @@ export function TalkGallery({
             key={photo}
             type="button"
             onClick={() => setActive(photo)}
-            className="relative aspect-[4/3] overflow-hidden rounded-card border border-line bg-surface-raised"
+            className="lift shine aspect-[4/3] rounded-card border border-line bg-surface-raised"
           >
             <Image
               src={photo}
               alt={`${title} photo`}
               fill
               sizes="(min-width: 640px) 50vw, 100vw"
-              className="object-cover transition duration-300 hover:scale-105"
+              className="object-cover"
             />
           </button>
         ))}

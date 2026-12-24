@@ -7,7 +7,7 @@ const columns: Array<1 | 2 | 3> = [1, 2, 3];
 
 function SkillCard({ groups }: { groups: SkillGroup[] }) {
   return (
-    <article className="card h-full p-6">
+    <article className="card lift shine-soft h-full p-6">
       <div className="divide-y divide-line">
         {groups.map((group) => (
           <div key={group.title} className="py-6 first:pt-0 last:pb-0">

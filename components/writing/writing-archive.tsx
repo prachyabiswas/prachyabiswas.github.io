@@ -91,7 +91,7 @@ export function WritingArchive({
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {filtered.map((article) => (
             <li key={article.slug}>
-              <article className="card flex h-full flex-col p-6">
+              <article className="card lift shine-soft flex h-full flex-col p-6">
                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <CalendarDays size={13} aria-hidden="true" />

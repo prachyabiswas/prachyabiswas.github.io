@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </header>
 
       {post.coverImage ? (
-        <div className="relative mt-8 aspect-[16/9] max-w-4xl overflow-hidden rounded-card border border-line bg-surface shadow-card">
+        <div className="shine mt-8 aspect-[16/9] max-w-4xl rounded-card border border-line bg-surface shadow-card">
           <Image
             src={post.coverImage}
             alt={`${post.title} cover photo`}
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {gallery.map((photo, index) => (
               <div
                 key={`${post.slug}-${index}`}
-                className="relative aspect-[4/3] overflow-hidden rounded-card border border-line bg-surface-raised"
+                className="lift shine aspect-[4/3] rounded-card border border-line bg-surface-raised"
               >
                 <Image
                   src={photo}

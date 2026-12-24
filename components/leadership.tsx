@@ -19,7 +19,7 @@ export function LeadershipSection() {
         <div className="grid gap-5 md:grid-cols-2">
           {leadership.map((item, index) => (
             <Reveal key={item.id} delay={index * 50}>
-              <article className="card h-full p-6">
+              <article className="card lift shine-soft h-full p-6">
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
                     <Icon name={item.icon} className="h-5 w-5" />

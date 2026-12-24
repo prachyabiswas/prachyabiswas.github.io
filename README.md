@@ -89,7 +89,9 @@ coverImage: "/images/writing-placeholder.svg"  # optional
 
 ```mdx
 <figure>
-  <img src="/images/writing-placeholder.svg" alt="Description" />
+  <div className="shine rounded-card">
+    <img src="/images/writing-placeholder.svg" alt="Description" />
+  </div>
   <figcaption>Caption text.</figcaption>
 </figure>
 ```
@@ -105,6 +107,16 @@ Notes live in `content/notes/` (`group` is `Machine Learning`, `AI` or `Mathemat
 Colors, fonts, radius, spacing and shadows are defined once in `app/globals.css` and exposed through `tailwind.config.ts`. Dark is the default; `html.light` switches tokens. The choice is stored in `localStorage` as `portfolio-theme`, and an inline script in `app/layout.tsx` applies it before paint to avoid a flash. Floating controls at the bottom right toggle the theme and scroll to top.
 
 `components/atmospheric-background.tsx` renders the drifting code layer, floating symbols and moving glowing star particles in both themes (code appears on the left side only; particles are stronger in dark mode and subtler in light mode). It is `fixed`, `pointer-events-none`, `aria-hidden="true"`, `data-nosnippet`, respects `prefers-reduced-motion` and reduces elements on mobile.
+
+## Light on photos and cards
+
+When the pointer or a finger is on a photo or card, a band of light crosses it. It is all in `app/globals.css`, set by three classes:
+
+- `shine` on a photo's frame: a bright band and, outside articles, a slight zoom.
+- `shine-soft` on a card made of text: the same band, fainter.
+- `lift` on the card or photo that reacts as a whole: it rises and gets an accent edge.
+
+`--strength` sets how bright the band is, and the `transition` on `.shine::after` how fast it crosses. If you change the speed, change `LIT_MS` in `components/touch-light.tsx` too, which plays the same effect on touch screens. Visitors who prefer reduced motion do not see the band.
 
 ## Interactive ML pipeline (home hero)
 

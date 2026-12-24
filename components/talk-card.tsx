@@ -9,10 +9,10 @@ export function TalkCard({ seminar }: { seminar: Seminar }) {
   return (
     <Link
       href={`/talks/${seminar.slug}`}
-      className="card flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-accent"
+      className="card lift flex h-full flex-col overflow-hidden"
     >
       {photo ? (
-        <div className="relative aspect-[16/9] border-b border-line bg-surface-raised">
+        <div className="shine aspect-[16/9] border-b border-line bg-surface-raised">
           <Image
             src={photo}
             alt={`${seminar.title} photo`}
@@ -22,7 +22,7 @@ export function TalkCard({ seminar }: { seminar: Seminar }) {
           />
         </div>
       ) : (
-        <div className="flex aspect-[16/9] items-center justify-center border-b border-line bg-surface-raised text-faint">
+        <div className="shine flex aspect-[16/9] items-center justify-center border-b border-line bg-surface-raised text-faint">
           <Icon name="mic" className="h-8 w-8" />
         </div>
       )}
