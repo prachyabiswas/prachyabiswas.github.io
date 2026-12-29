@@ -285,21 +285,6 @@ const uncertainty: Visual = (g, t, ink) => {
   seen.forEach((x) => dot(g, x, mean(x), 2.8, rgba(ink.text, 0.95)));
 };
 
-/** Training and validation loss going down. */
-const loss: Visual = (g, t, ink) => {
-  const reach = Math.min(1, ((t * 0.32) % 1) * 1.35);
-  const end = -52 + reach * 106;
-  const wobble = (x: number) => Math.sin(x * 0.55) * 1.8;
-  const training = (x: number) => 32 - 66 * Math.exp(-(x + 52) / 26) + wobble(x);
-  const validation = (x: number) =>
-    23 - 56 * Math.exp(-(x + 52) / 30) + wobble(x * 0.8 + 9);
-  line(g, -56, -42, -56, 38, rgba(ink.text, 0.35));
-  line(g, -56, 38, 58, 38, rgba(ink.text, 0.35));
-  curve(g, -52, end, validation, rgba(ink.alt, 0.9));
-  curve(g, -52, end, training, rgba(ink.good, 0.95));
-  dot(g, end, training(end), 2.6, rgba(ink.good, 1));
-};
-
 /** Reliability diagram: bars settle on the diagonal once calibrated. */
 const reliability: Visual = (g, t, ink) => {
   const k = smooth(swing(t * 1.1) * 1.5 - 0.25);
@@ -335,45 +320,6 @@ const gate: Visual = (g, t, ink) => {
       2.4,
       out > 0.2 ? rgba(color, 1.1 - u * 0.5) : rgba(ink.text, 0.7),
     );
-  }
-};
-
-/** Known items stay inside the boundary, unknown ones are kept out. */
-const outliers: Visual = (g, t, ink) => {
-  g.setLineDash([4, 4]);
-  ring(g, 33 + Math.sin(t * 1.5) * 1.5, rgba(ink.node, 0.8));
-  g.setLineDash([]);
-  for (let i = 0; i < 26; i++) {
-    const known = i < 16;
-    const angle = i * 2.4 + t * (known ? 0.35 : -0.25);
-    const distance = known ? 16 + ((i * 7) % 12) : 42 + ((i * 5) % 14);
-    dot(
-      g,
-      Math.cos(angle) * distance,
-      Math.sin(angle) * distance * (known ? 1 : 0.86),
-      known ? 2 : 2.5,
-      rgba(known ? ink.good : ink.bad, known ? 0.85 : 0.6 + 0.4 * swing(t * 3 + i)),
-    );
-  }
-};
-
-/** One spoke per kind of image damage; accuracy barely moves. */
-const robustness: Visual = (g, t, ink) => {
-  const tip = (i: number, radius: number): [number, number] => [
-    Math.cos((i * TAU) / 9 - TAU / 4) * radius,
-    Math.sin((i * TAU) / 9 - TAU / 4) * radius,
-  ];
-  ring(g, 44, rgba(ink.text, 0.25));
-  g.beginPath();
-  for (let i = 0; i < 9; i++) g.lineTo(...tip(i, 41 - 5 * swing(t * 2 + i * 1.9)));
-  g.closePath();
-  g.fillStyle = rgba(ink.node, 0.18);
-  g.fill();
-  g.strokeStyle = rgba(ink.node, 0.95);
-  g.stroke();
-  for (let i = 0; i < 9; i++) {
-    line(g, ...tip(i, 14), ...tip(i, 44), rgba(ink.text, 0.18));
-    dot(g, ...tip(i, 41 - 5 * swing(t * 2 + i * 1.9)), 2.3, rgba(ink.node, 1));
   }
 };
 
@@ -429,11 +375,9 @@ const byStep: Record<string, Visual> = {
   cnn_vit: network,
   glm: attention,
   gp_lstm: uncertainty,
-  loss,
+  retrieval: attention,
   ece: reliability,
   selective: gate,
-  ablation: outliers,
-  robust: robustness,
   onnx: shrink,
 };
 
