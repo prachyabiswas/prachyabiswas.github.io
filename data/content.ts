@@ -761,6 +761,62 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'private-legal-ai-hk',
+    title: 'Private legal AI assistant',
+    description:
+      'A prototype assistant for a Hong Kong law firm that runs with the network off. It answers in English and Traditional Chinese from one client matter\'s files and from Hong Kong law, with the exact quote behind every claim. On 66 test questions it answered 63 correctly, against 59 for plain RAG. The test data holds no real client files.',
+    tech: ['Python', 'RAG', 'Ollama', 'Access control', 'OCR'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/private-legal-ai-hk',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'production-rag-from-scratch',
+    title: 'Production RAG from scratch',
+    description:
+      'A 31-chapter course built around one working system, from embeddings to evaluation, access control and an offline server. On 164 questions over a small set of invented documents, all the needed rules reach the model 92% of the time, against 41% for a tutorial pipeline.',
+    tech: ['Python', 'RAG', 'PostgreSQL', 'Milvus', 'Docker', 'React'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/production-rag-from-scratch',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'evolutionary-game-theory-from-scratch',
+    title: 'Evolutionary Game Theory From Scratch',
+    description:
+      'A study of evolutionary game theory built toward original research, from differential equations to replicator dynamics, finite populations and games on networks. 11 modules of notes with derivations, Python simulations, solved exercises and automated tests, mapped to 50 research papers.',
+    tech: ['Python', 'NumPy', 'Simulation', 'Game theory'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/Evolutionary-Game-Theory-From-Scratch',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'bracu-dofe-portal',
+    title: 'BRACU DofE Portal',
+    description:
+      'An unofficial student proposal for one website to run The Duke of Edinburgh\'s International Award at BRAC University, with views for heads, award leaders and participants. The front end works with sample data; sign-in and saving come next.',
+    tech: ['Next.js', 'TypeScript', 'React'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/bracu-dofe-portal',
+        icon: 'github',
+      },
+    ],
+  },
+  {
     id: 'medisense-bd',
     title: 'MediSense BD',
     description:
@@ -769,7 +825,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/MediSense-BD',
         icon: 'github',
       },
     ],
@@ -783,7 +839,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Vangari-AI',
         icon: 'github',
       },
     ],
@@ -797,7 +853,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Agentic-AI-From-Scratch',
         icon: 'github',
       },
     ],
@@ -820,12 +876,12 @@ export const projects: Project[] = [
     id: 'computational-biology-meets-cells',
     title: 'Computational Biology Meets Cells',
     description:
-      'Module-by-module notes from self-study of bioinformatics, with annotated commands and solved exercises. The 17-module plan covers sequence alignment, genome assembly, protein structure, phylogenetics, RNA-seq and multi-omics, with single-cell analysis (Seurat, CellChat, Monocle) planned.',
+      'Module-by-module notes from self-study of bioinformatics, with annotated commands and solved exercises. 16 of its 17 modules are complete, covering single-cell analysis (Seurat, CellChat, Monocle), sequence alignment, genome assembly, protein structure, phylogenetics and multi-omics.',
     tech: ['Bioinformatics', 'Python', 'R', 'Biopython', 'Conda'],
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Computational-Biology-Meets-Cells',
         icon: 'github',
       },
     ],
