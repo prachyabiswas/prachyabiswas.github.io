@@ -731,7 +731,7 @@ export const projects: Project[] = [
     id: 'taranet',
     title: 'TaraNet',
     description:
-      'A waste classifier that knows when to say "not sure". It sorts a photo into plastic, paper, glass, metal, organic or other, then accepts, sends to review or rejects the item, so a battery or a shoe is not forced into a known class. Trained on three public datasets (37,595 images) and tested on two it never saw. On families it never trained on it rejects 65.6% of items and wrongly accepts 30.8%; textile is the weak spot, and the limits are written up in the repo. The model runs inside the browser with ONNX, so photos are never uploaded.',
+      'A waste classifier that knows when to say "not sure". It sorts a photo into plastic, paper, glass, metal, organic or other, then accepts, sends to review or rejects the item, so a battery or a shoe is not forced into a known class. Built from five public datasets (37,595 images): trained on three and tested on two it never saw. On families it never trained on it rejects 65.6% of items and wrongly accepts 30.8%; textile is the weak spot, and the limits are written up in the repo. The model runs inside the browser with ONNX, so photos are never uploaded.',
     tech: ['Python', 'PyTorch', 'ConvNeXt', 'Open-set recognition', 'ONNX Runtime Web'],
     links: [
       {
@@ -761,6 +761,62 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'private-legal-ai-hk',
+    title: 'Private legal AI assistant',
+    description:
+      'A prototype assistant for a Hong Kong law firm that runs with the network off. It answers in English and Traditional Chinese from one client matter\'s files and from Hong Kong law, with the exact quote behind every claim. On 66 test questions it answered 63 correctly, against 59 for plain RAG. The test data holds no real client files.',
+    tech: ['Python', 'RAG', 'Ollama', 'Access control', 'OCR'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/private-legal-ai-hk',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'production-rag-from-scratch',
+    title: 'Production RAG from scratch',
+    description:
+      'A 31-chapter course built around one working system, from embeddings to evaluation, access control and an offline server. On 164 questions over a small set of invented documents, all the needed rules reach the model 92% of the time, against 41% for a tutorial pipeline.',
+    tech: ['Python', 'RAG', 'PostgreSQL', 'Milvus', 'Docker', 'React'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/production-rag-from-scratch',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'evolutionary-game-theory-from-scratch',
+    title: 'Evolutionary Game Theory From Scratch',
+    description:
+      'A study of evolutionary game theory built toward original research, from differential equations to replicator dynamics, finite populations and games on networks. 11 modules of notes with derivations, Python simulations, solved exercises and automated tests, mapped to 50 research papers.',
+    tech: ['Python', 'NumPy', 'Simulation', 'Game theory'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/Evolutionary-Game-Theory-From-Scratch',
+        icon: 'github',
+      },
+    ],
+  },
+  {
+    id: 'bracu-dofe-portal',
+    title: 'BRACU DofE Portal',
+    description:
+      'An unofficial student proposal for one website to run The Duke of Edinburgh\'s International Award at BRAC University, with views for heads, award leaders and participants. The front end works with sample data; sign-in and saving come next.',
+    tech: ['Next.js', 'TypeScript', 'React'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/prachyabiswas/bracu-dofe-portal',
+        icon: 'github',
+      },
+    ],
+  },
+  {
     id: 'medisense-bd',
     title: 'MediSense BD',
     description:
@@ -769,7 +825,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/MediSense-BD',
         icon: 'github',
       },
     ],
@@ -783,7 +839,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Vangari-AI',
         icon: 'github',
       },
     ],
@@ -797,7 +853,7 @@ export const projects: Project[] = [
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Agentic-AI-From-Scratch',
         icon: 'github',
       },
     ],
@@ -820,12 +876,12 @@ export const projects: Project[] = [
     id: 'computational-biology-meets-cells',
     title: 'Computational Biology Meets Cells',
     description:
-      'Module-by-module notes from self-study of bioinformatics, with annotated commands and solved exercises. The 17-module plan covers sequence alignment, genome assembly, protein structure, phylogenetics, RNA-seq and multi-omics, with single-cell analysis (Seurat, CellChat, Monocle) planned.',
+      'Module-by-module notes from self-study of bioinformatics, with annotated commands and solved exercises. 16 of its 17 modules are complete, covering single-cell analysis (Seurat, CellChat, Monocle), sequence alignment, genome assembly, protein structure, phylogenetics and multi-omics.',
     tech: ['Bioinformatics', 'Python', 'R', 'Biopython', 'Conda'],
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/prachyabiswas',
+        href: 'https://github.com/prachyabiswas/Computational-Biology-Meets-Cells',
         icon: 'github',
       },
     ],
@@ -1201,9 +1257,9 @@ export const pipeline: PipelineStage[] = [
       },
       {
         id: 'tokenize',
-        label: 'Tokenization',
+        label: 'Chunking & Hidden Text',
         detail:
-          'NullCal-gLM: a long DNA string is cut into tokens before a genomic language model reads it.',
+          'Private legal AI: scans are read with OCR, and invisible text is set aside before it can reach the model.',
       },
       {
         id: 'dedup',
@@ -1242,10 +1298,10 @@ export const pipeline: PipelineStage[] = [
           'A Gaussian process with error bands in AstraFlame, and the TRACE forecaster in MediSense BD.',
       },
       {
-        id: 'loss',
-        label: 'Loss Convergence',
+        id: 'retrieval',
+        label: 'Hybrid Retrieval',
         detail:
-          'Training and validation loss side by side, with early stopping once validation stops improving.',
+          'Production RAG: meaning search and BM25 keyword search are fused, then a reranker orders the passages.',
       },
     ],
   },
@@ -1266,16 +1322,16 @@ export const pipeline: PipelineStage[] = [
           'TaraNet: confident items pass, doubtful ones go to a person, unknown ones are rejected.',
       },
       {
-        id: 'ablation',
-        label: 'OOD & Ablation',
+        id: 'quotes',
+        label: 'Quote Check',
         detail:
-          'TaraNet: textile was never shown in training, to test unknown items; one ablation drops outlier exposure.',
+          'Private legal AI: code checks quotes against the files. In the test run, 95 of 95 stood word for word.',
       },
       {
-        id: 'robust',
-        label: 'Robustness & CV',
+        id: 'rag_eval',
+        label: 'RAG Evaluation',
         detail:
-          'TaraNet: 95.50% mean accuracy under nine kinds of image damage, 1.08 points below clean photos.',
+          'Production RAG: on 164 test questions, all needed rules reach the model 92% of the time, against 41%.',
       },
     ],
   },
@@ -1296,14 +1352,16 @@ export const pipeline: PipelineStage[] = [
           'TaraNet: 132.6 MB of weights became a 49.4 MB INT8 ONNX file, with a Dockerfile and GitHub Actions.',
       },
       {
-        id: 'aws',
-        label: 'AWS',
-        detail: 'Cloud hosting for models that need a server behind an API.',
+        id: 'offline',
+        label: 'Offline Server',
+        detail:
+          'Private legal AI runs with the network off. Its offline test passed on a laptop in Airplane mode.',
       },
       {
-        id: 'cloudflare',
-        label: 'Cloudflare',
-        detail: 'Edge delivery, so files load from a location near the visitor.',
+        id: 'vercel',
+        label: 'Vercel',
+        detail:
+          'AstraFlame\'s live dashboard and this website are deployed on Vercel.',
       },
     ],
   },
